@@ -1,0 +1,49 @@
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#06101c;font:600 15px system-ui,sans-serif;color:#fff;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top) 12px 0}
+#money{font-size:30px;color:#ffd84a;text-shadow:0 2px 6px #000;padding-top:10px}
+#depth{text-shadow:0 1px 4px #000}
+#obj{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#000a;padding:8px 14px;border-radius:20px;max-width:52vw;text-align:center;font-size:13px}
+#buff{position:absolute;top:58px;left:50%;transform:translateX(-50%);color:#7fe9ff;text-shadow:0 1px 4px #000;white-space:nowrap}
+#bagw{position:absolute;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(320px,70vw);height:20px;background:#000a;border-radius:10px;overflow:hidden}
+#bag{height:100%;width:0;background:linear-gradient(90deg,#33d17a,#ffd84a);transition:width .15s}
+#bagt{position:absolute;inset:0;text-align:center;font-size:13px;line-height:20px}
+#chips{position:absolute;left:50%;bottom:calc(102px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;font-size:13px;text-shadow:0 1px 3px #000;white-space:nowrap}
+#btns{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;z-index:3}
+button{font:inherit;color:#fff;background:#243b63;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;box-shadow:0 3px 0 #0a1428}
+button:active{transform:translateY(2px)}button:disabled{opacity:.4}
+#sell{background:#1fa95b;box-shadow:0 3px 0 #0b5e30}
+.pulse{animation:pl .5s infinite alternate}@keyframes pl{to{transform:scale(1.12);background:#ffd84a;color:#000}}
+#panel{position:fixed;inset:5% 4%;max-width:560px;margin:auto;background:#0e1a30f5;border-radius:16px;padding:16px;overflow:auto;touch-action:pan-y;z-index:5;box-shadow:0 8px 40px #000}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #fff2}
+.row span{flex:1}.row small{display:block;opacity:.7}h2,h3{margin:10px 0 6px}p{margin:4px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.cell{background:#fff1;border-radius:10px;padding:8px;text-align:center;font-size:12px}
+.cell i{display:block;width:26px;height:26px;margin:0 auto 4px;border-radius:6px}
+#fade,#flash{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .3s}#fade{background:#000;z-index:4}#flash{z-index:3;transition:opacity .5s}
+.ft{position:fixed;pointer-events:none;font-weight:800;text-shadow:0 1px 3px #000;animation:up .9s forwards;transform:translate(-50%,-50%);z-index:2}
+@keyframes up{to{transform:translate(-50%,-200%);opacity:0}}
+#toast{position:fixed;top:92px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:6}
+.t{background:#000c;padding:8px 14px;border-radius:12px;animation:tf 2.8s forwards}@keyframes tf{80%{opacity:1}to{opacity:0}}
+#stick{position:fixed;width:100px;height:100px;border-radius:50%;background:#fff2;display:none;z-index:2}
+#knob{position:absolute;width:44px;height:44px;border-radius:50%;background:#fff6;left:28px;top:28px}
+@media(max-width:520px){button{padding:10px 11px;font-size:13px}#obj{max-width:44vw;font-size:12px}}
+
+#obj{left:auto;right:12px;transform:none;top:12px;max-width:56vw;text-align:right;font-size:18px;padding:10px 16px}
+#buff{left:auto;right:12px;transform:none;top:70px;text-align:right}
+#toast{top:120px}#money{font-size:34px}
+#buy{background:#c98a00;box-shadow:0 3px 0 #5e4000}#sell,#buy{font-size:17px;padding:14px 18px}
+#aud,#cod,#up{opacity:.85;font-size:13px}
+@media(max-width:520px){#obj{font-size:15px;max-width:52vw}#sell,#buy{font-size:14px;padding:12px}}
+
+#tut{position:fixed;top:calc(96px + env(safe-area-inset-top));left:12px;background:#1f8a4c;border:3px solid #0d4d2a;border-radius:16px;padding:10px 14px;z-index:2;pointer-events:none;min-width:200px;max-width:60vw;box-shadow:0 4px 0 #0d4d2a}
+#tut small{font-size:11px}#tseg{display:flex;gap:4px;margin:4px 0}#tseg i{flex:1;height:6px;border-radius:3px;background:#0d4d2a}#tseg i.d{background:#ffd84a}
+#tmsg{font-size:20px;font-weight:800;display:block}#skip{pointer-events:auto;font-size:11px;padding:4px 8px;margin-top:6px;border-radius:8px;box-shadow:none;background:#0006}
+#keys{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;z-index:2;pointer-events:none}
+#kk{display:grid;grid-template-columns:repeat(3,44px);gap:6px;justify-content:center}#kk b{background:#fff;color:#222;border-radius:8px;height:44px;line-height:44px;font-size:20px;box-shadow:0 3px 0 #999}#kk b:first-child{grid-column:2}#kk b.on{background:#ffd84a}
+#keys small{display:block;margin-top:6px;font-weight:800;text-shadow:0 2px 4px #000;color:#ffe680}
+#arr{position:fixed;transform:translateX(-50%);font-size:38px;color:#ffd84a;text-shadow:0 2px 4px #000;animation:bn .5s infinite alternate;z-index:6;pointer-events:none}@keyframes bn{to{margin-top:12px}}
+#slots{display:flex;gap:3px;padding:4px;height:100%}#slots b{flex:1;border-radius:5px;background:#fff2}
+#bagw{height:32px;overflow:visible}#bag,#chips{display:none}#bagt{inset:auto;left:0;right:0;top:-22px;text-shadow:0 1px 3px #000}
+#money{color:#5dff8a}#buy small{font-weight:500;font-size:11px;opacity:.9}
